@@ -1,0 +1,42 @@
+export const resources = [
+  {
+    id: 1,
+    title: "React Documentation",
+    category: "React",
+    dateAdded: "2026-12-01",
+    tags: ["react", "javascript", "frontend"],
+    url: "https://react.dev",
+  },
+  {
+    id: 2,
+    title: "Next.js Documentation",
+    category: "Next.js",
+    dateAdded: "2026-12-05",
+    tags: ["nextjs", "react", "frontend"],
+    url: "https://nextjs.org/docs",
+  },
+  {
+    id: 3,
+    title: "Tailwind CSS Documentation", 
+    category: "CSS",
+    dateAdded: "2026-12-03",
+    tags: ["tailwind", "css", "frontend"],
+    url: "https://tailwindcss.com/docs",
+  },
+  {
+    id: 4,
+    title: "Drupal Documentation",
+    category: "Drupal",
+    dateAdded: "2026-12-07",
+    tags: ["drupal", "cms", "backend"],
+    url: "https://www.drupal.org/docs",
+  },
+  {
+    id: 5,
+    title: "React Hooks Reference",
+    category: "React",
+    dateAdded: "2026-12-09",
+    tags: ["react", "hooks", "frontend"],
+    url: "https://react.dev/reference/react/hooks",
+  },
+];
