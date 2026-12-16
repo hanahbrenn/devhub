@@ -12,7 +12,7 @@ function ResourceCard({ resource }) {
             <a href={resource.url} target="_blank" rel="noopener noreferrer" className="resource-card-link">Visit Resource</a>
             <ul className="resource-card-tags flex flex-row flex-wrap gap-2 mt-2">
                 {resource.tags.map((tag) => (
-                    <li key={tag} className="resource-card-tag bg-gray-200 px-2 py-1 rounded-full text-sm text-black">
+                    <li key={tag} className="resource-card-tag bg-purple-300 px-2 py-1 rounded text-sm font-bold text-black">
                         {tag}
                     </li>
                 ))}
