@@ -9,14 +9,25 @@ import { resources } from '../data/resources';
 
 export const ResourceLibrary = () => {
   const [searchTerm, setSearchTerm] = useState('');
-  const [selectedCategory, setSelectedCategory] = useState('All');  
+  const [selectedCategory, setSelectedCategory] = useState('All');
+  const [sortBy, setSortBy] = useState('category');
   const [selectedTags, setSelectedTags] = useState([]);
   const tags = [...new Set(resources.flatMap((resource) => resource.tags))];
   const filteredResources = resources.filter((resource) =>
     resource.title.toLowerCase().includes(searchTerm.trim().toLowerCase()) && 
-    (selectedCategory === 'All' || resource.category === selectedCategory) &&
+    (sortBy !== 'category' || selectedCategory === 'All' || resource.category === selectedCategory) &&
     (selectedTags.length === 0 || selectedTags.some((tag) => resource.tags.includes(tag)))
-  );
+  ).sort((first, second) => {
+    if (sortBy === 'title') {
+      return first.title.localeCompare(second.title);
+    }
+
+    if (sortBy === 'newest') {
+      return new Date(second.dateAdded) - new Date(first.dateAdded);
+    }
+
+    return first.category.localeCompare(second.category) || first.title.localeCompare(second.title);
+  });
 
   const toggleTag = (tag) => {
     setSelectedTags((currentTags) =>
@@ -36,8 +47,8 @@ export const ResourceLibrary = () => {
           <TagFilterSidebar tags={tags} selectedTags={selectedTags} onTagToggle={toggleTag} />
           <div className="resource-library min-w-0 flex-1">
             <div className="resource-library-content-header flex flex-row items-center justify-between mb-4">
-                <div className="library-header-left">
-                    <h2 className="text-2xl font-bold mb-4 text-black">Resource Library</h2>
+                <div className="library-header-left flex flex-col justify-center align-center w-lg">
+                    <h2 className="text-2xl font-bold text-black">Resource Library</h2>
                     <p className="mb-4 text-gray-600" aria-live="polite">
                     {filteredResources.length} matching {filteredResources.length === 1 ? 'resource' : 'resources'}
                     </p>
@@ -47,6 +58,8 @@ export const ResourceLibrary = () => {
                     categories={['All', ...new Set(resources.map((r) => r.category))]} 
                     selectedCategory={selectedCategory} 
                     onCategoryChange={setSelectedCategory} 
+                    sortBy={sortBy}
+                    onSortChange={setSortBy}
                     />
                 </div>
             </div>
