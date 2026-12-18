@@ -13,11 +13,14 @@ export const ResourceLibrary = () => {
   const [selectedCategory, setSelectedCategory] = useState('All');
   const [sortBy, setSortBy] = useState('title');
   const [selectedTags, setSelectedTags] = useState([]);
+  const [favoriteIds, setFavoriteIds] = useState(() => new Set());
+  const [showFavoritesOnly, setShowFavoritesOnly] = useState(false);
   const tags = [...new Set(resources.flatMap((resource) => resource.tags))];
   const filteredResources = resources.filter((resource) =>
     resource.title.toLowerCase().includes(searchTerm.trim().toLowerCase()) && 
     (selectedCategory === 'All' || resource.category === selectedCategory) &&
-    (selectedTags.length === 0 || selectedTags.some((tag) => resource.tags.includes(tag)))
+    (selectedTags.length === 0 || selectedTags.some((tag) => resource.tags.includes(tag))) &&
+    (!showFavoritesOnly || favoriteIds.has(resource.id))
   ).sort((first, second) => {
     if (sortBy === 'title') {
       return first.title.localeCompare(second.title);
@@ -38,6 +41,20 @@ export const ResourceLibrary = () => {
     );
   };
 
+  const toggleFavorite = (resourceId) => {
+    setFavoriteIds((currentFavoriteIds) => {
+      const nextFavoriteIds = new Set(currentFavoriteIds);
+
+      if (nextFavoriteIds.has(resourceId)) {
+        nextFavoriteIds.delete(resourceId);
+      } else {
+        nextFavoriteIds.add(resourceId);
+      }
+
+      return nextFavoriteIds;
+    });
+  };
+
   return (
     <div>
         <div className="resource-library-header px-6">
@@ -45,7 +62,13 @@ export const ResourceLibrary = () => {
             
         </div>
         <div className="resource-library-layout flex flex-col gap-6 px-6 py-4 bg-purple-50 md:flex-row">
-          <TagFilterSidebar tags={tags} selectedTags={selectedTags} onTagToggle={toggleTag} />
+          <TagFilterSidebar
+            tags={tags}
+            selectedTags={selectedTags}
+            onTagToggle={toggleTag}
+            showFavoritesOnly={showFavoritesOnly}
+            onShowFavoritesChange={setShowFavoritesOnly}
+          />
           <div className="resource-library min-w-0 flex-1">
             <div className="resource-library-content-header flex flex-row items-center justify-between mb-4">
                 <div className="library-header-left flex flex-col justify-center align-center w-lg">
@@ -74,7 +97,11 @@ export const ResourceLibrary = () => {
             <ul className="resource-list flex flex-row flex-wrap gap-4">
                 {filteredResources.map((resource) => (
                 <li key={resource.id} className="resource-item bg-white p-4 rounded shadow-md text-black">
-                    <ResourceCard resource={resource} />
+                    <ResourceCard
+                      resource={resource}
+                      isFavorite={favoriteIds.has(resource.id)}
+                      onToggleFavorite={() => toggleFavorite(resource.id)}
+                    />
                 </li>
                 ))}
             </ul>
